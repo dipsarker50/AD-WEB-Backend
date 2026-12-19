@@ -1,98 +1,140 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# AgriMarket — Backend API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+REST API for **AgriMarket**, a marketplace that connects farmers and buyers through verified agents. Agents register, verify their email, manage their profile and list agricultural products with prices, stock, images and harvest details.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+**Live demo:** [ad-web-frontend-kappa.vercel.app](https://ad-web-frontend-kappa.vercel.app) · **Frontend code:** [AD-WEB-Frontend](https://github.com/dipsarker50/AD-WEB-Frontend)
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Features
 
-## Project setup
+- **Agent accounts** — sign up, log in and log out with JWT authentication (HTTP-only cookies)
+- **Email verification and password reset** — token-based links sent by email
+- **Profile management** — update profile, change password and upload a profile picture
+- **Product management** — create, update, delete and browse products with categories, units, stock, discounts, organic flag, harvest and expiry dates
+- **Image storage** — product images stored in Supabase Storage
+- **Real-time events** — login and verification events pushed to the frontend with Pusher
+- **Protected routes** — guard checks the JWT before private actions
+- **Input validation** — DTOs validated with `class-validator`
 
-```bash
-$ npm install
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | NestJS 11 (TypeScript) |
+| Database | PostgreSQL on Supabase, TypeORM |
+| Auth | JWT, bcrypt, cookie-parser |
+| Storage | Supabase Storage |
+| Email | Nodemailer (Gmail SMTP) |
+| Real-time | Pusher |
+| Deployment | Render (backend), Vercel (frontend) |
+
+## Project structure
+
+```
+src/
+├── agent/          # Agent accounts: controller, service, entities, DTOs
+├── product/        # Product listings: controller, service, entity, DTOs
+├── auth/
+│   ├── agentGuard.ts   # JWT route guard
+│   └── Mailer/         # Email service (verification, password reset)
+├── storage/        # Supabase Storage upload service
+├── pusher/         # Real-time event service
+├── app.module.ts   # Root module: database, mailer, config
+└── main.ts         # App bootstrap: CORS, cookies, port
 ```
 
-## Compile and run the project
+## Getting started
+
+### Prerequisites
+- Node.js 20 or later
+- A [Supabase](https://supabase.com) project (database and storage)
+- A [Pusher](https://pusher.com) app (free plan)
+- A Gmail account with an [App Password](https://myaccount.google.com/apppasswords)
+
+### Installation
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone https://github.com/dipsarker50/AD-WEB-Backend.git
+cd AD-WEB-Backend
+npm install
+cp .env.example .env      # then fill in your own values
 ```
 
-## Run tests
+### Run
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm run start:dev         # development, with auto-reload
+npm run build             # compile to dist/
+npm run start:prod        # run the compiled app
 ```
 
-## Deployment
+The API runs at `http://localhost:10000` by default (set `PORT` in `.env`). Database tables are created automatically on first run.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Environment variables
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+All settings are listed in [`.env.example`](.env.example).
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+| Variable | Purpose |
+|---|---|
+| `PORT`, `NODE_ENV` | Server port and environment |
+| `FRONTEND_URL` | Allowed frontend origin for CORS |
+| `JWT_SECRET` | Secret used to sign login tokens |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Supabase PostgreSQL connection |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET_NAME` | Supabase Storage for images |
+| `MAIL_USER`, `MAIL_PASSWORD` | Gmail SMTP for emails |
+| `PUSHER_APP_ID`, `PUSHER_KEY`, `PUSHER_SECRET`, `PUSHER_CLUSTER` | Pusher real-time events |
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## API endpoints
 
-## Resources
+🔒 = requires login (JWT)
 
-Check out a few resources that may come in handy when working with NestJS:
+### Agent — `/agent`
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/agent/signup` | Register a new agent |
+| POST | `/agent/login` | Log in and receive a JWT |
+| POST | `/agent/logout` 🔒 | Log out |
+| GET | `/agent/verify-auth` 🔒 | Check whether the current session is valid |
+| GET | `/agent/verify-email` | Verify email from the link sent by email |
+| GET | `/agent/verify-status/:email` | Check whether an email is verified |
+| POST | `/agent/forgot-password` | Send a password reset link |
+| POST | `/agent/reset-password` | Reset password with the token |
+| GET | `/agent/allagents` | List all agents |
+| GET | `/agent/getagentby` | Search agents |
+| GET | `/agent/getagentsbyage` | Filter agents by age |
+| PATCH | `/agent/updateagent` 🔒 | Update own profile |
+| PUT | `/agent/updateagent/:id` 🔒 | Replace agent details |
+| PATCH | `/agent/updatepassword/:id` 🔒 | Change password |
+| POST | `/agent/upload/:id` 🔒 | Upload profile picture |
+| GET | `/agent/getimage/:id` | Get profile picture |
+| GET | `/agent/agentproducts/:id` | List an agent's products |
+| POST | `/agent/createagentproduct/:id` 🔒 | Create a product for an agent |
+| DELETE | `/agent/deleteagent/:id` | Delete an agent |
 
-## Support
+### Product — `/product`
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/product/allproducts` | List all products |
+| GET | `/product/productbyid/:id` | Get one product |
+| POST | `/product/addProduct` | Add a product with an image |
+| PATCH | `/product/updateProduct/:id` | Update a product |
+| DELETE | `/product/deleteProduct/:id` | Delete a product |
+| GET | `/product/getproductimage/:id` | Get a product image by product ID |
+| GET | `/product/getproductimageby/:name` | Get a product image by file name |
 
-## Stay in touch
+## Deployment (Render)
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+1. Create a new **Web Service** on [Render](https://render.com) and connect this repository.
+2. **Build command:** `npm install && npm run build`
+3. **Start command:** `npm run start:prod`
+4. Add every variable from `.env.example` under **Environment**, with `NODE_ENV=production` and `FRONTEND_URL` set to the frontend's live URL.
+5. In the frontend (Vercel), set `NEXT_PUBLIC_API_URL` to the Render URL and redeploy.
 
-## License
+See [`deployment-guide.md`](deployment-guide.md) for cookie and CORS details in production.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## Author
+
+**Dip Sarker** — [GitHub](https://github.com/dipsarker50) · [LinkedIn](https://linkedin.com/in/dipsarker05)
