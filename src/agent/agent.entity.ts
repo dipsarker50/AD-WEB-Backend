@@ -51,6 +51,12 @@ export class AgentEntity {
   @Column({ nullable: true, type: 'timestamp' })
   verificationTokenExpiry: Date | null;
 
+  @Column({ type: 'varchar', nullable: true })
+  resetPasswordToken: string | null;
+
+  @Column({ nullable: true, type: 'timestamp' })
+  resetPasswordTokenExpiry: Date | null;
+
 
   @OneToMany(() => ProductEntity, (product) => product.agent)
   products: ProductEntity[];

@@ -19,4 +19,22 @@ export class MailService {
       `,
     });
   }
+
+  async sendPasswordResetEmail(email: string, token: string, agentName: string) {
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const url = `${frontendUrl}/reset-password?token=${token}`;
+
+    await this.mailerService.sendMail({
+      to: email,
+      subject: 'Reset Your Password',
+      html: `
+        <h2>Hello ${agentName}!</h2>
+        <p>We received a request to reset your password.</p>
+        <p>Click the link below to set a new password:</p>
+        <a href="${url}">Reset Password</a>
+        <p>This link expires in 1 hour.</p>
+        <p>If you didn't request this, you can safely ignore this email.</p>
+      `,
+    });
+  }
 }

@@ -1,6 +1,6 @@
 import { Controller, Get,Post,Delete,Body,Param, Put, Patch,ValidationPipe, UsePipes, UseInterceptors, UploadedFile, Res, Query, ParseIntPipe, UseGuards, Req } from '@nestjs/common';
 import { AgentService } from './agent.service';
-import { CreateAgentDto,LoginAgentDto,PatchAgentDto} from './agent.dto';
+import { CreateAgentDto,LoginAgentDto,PatchAgentDto,ForgotPasswordDto,ResetPasswordDto} from './agent.dto';
 import { AnyFilesInterceptor, FileInterceptor } from '@nestjs/platform-express';
 import { MulterError } from 'multer';
 import { AgentEntity } from './agent.entity';
@@ -31,8 +31,7 @@ export class AgentController {
   @Post('login')
   @UseInterceptors(AnyFilesInterceptor())
   @UsePipes(new ValidationPipe())
-  async loginAgent(@Body() loginAgentDto: LoginAgentDto,@Res({ passthrough: true }) res): Promise<object> {
-    var result = await this.AgentService.loginAgent(loginAgentDto);
+  async loginAgent(@Body() loginAgentDto: LoginAgentDto,@Res({ passthrough: true }) res): Promise<object> {    var result = await this.AgentService.loginAgent(loginAgentDto);
     if (result['success'] && result['access_token']) {
       const isProduction = process.env.NODE_ENV === 'production';
       
@@ -213,6 +212,21 @@ verifyAuth(@Req() req): object {
     role: req.user.role
   };
 }
+
+  @Post('forgot-password')
+  @UsePipes(new ValidationPipe())
+  forgotPassword(@Body() forgotPasswordDto: ForgotPasswordDto): Promise<object> {
+    return this.AgentService.forgotPassword(forgotPasswordDto.email);
+  }
+
+  @Post('reset-password')
+  @UsePipes(new ValidationPipe())
+  resetPassword(@Body() resetPasswordDto: ResetPasswordDto): Promise<object> {
+    return this.AgentService.resetPassword(
+      resetPasswordDto.token,
+      resetPasswordDto.newPassword,
+    );
+  }
 
 
   

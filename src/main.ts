@@ -51,7 +51,7 @@ async function bootstrap() {
     optionsSuccessStatus: 200,
   });
 
-  const port = Number(process.env.PORT) || 10000;
+  const port = Number(process.env.PORT) || 3000;
   await app.listen(port, '0.0.0.0');
   console.log(`Server is running on port ${port}`);
 }

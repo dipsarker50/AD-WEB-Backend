@@ -2,38 +2,38 @@ import { Module } from '@nestjs/common';
 import { AgentModule } from './agent/agent.module';
 import { ProductModule } from './product/product.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { MailerModule } from "@nestjs-modules/mailer";
+import { MailerModule } from '@nestjs-modules/mailer';
 import { PusherModule } from './pusher/pusher.module';
 import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [AgentModule,ProductModule, PusherModule, TypeOrmModule.forRoot({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    AgentModule,
+    ProductModule,
+    PusherModule,
+    TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'aws-1-ap-south-1.pooler.supabase.com',    
-      port: 5432,
-      username: 'postgres.jltfbcyrosgondzdttsk',          
-      password: 'admin123@',  
-      database: 'postgres',          
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT) || 5432,
+      username: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME || 'postgres',
       autoLoadEntities: true,
       synchronize: true,
-      ssl: {
-        rejectUnauthorized: false,   // required for Supabase
-      },
+      ssl: { rejectUnauthorized: false }, // required for Supabase
     }),
     MailerModule.forRoot({
       transport: {
-      host: 'smtp.gmail.com',
-      port: 465,
-      ignoreTLS: true,
-      secure: true,
-      auth: {
-      user: 'jonerics206@gmail.com',
-      pass: 'oahk xtea kyqm afva'
+        host: 'smtp.gmail.com',
+        port: 465,
+        secure: true,
+        auth: {
+          user: process.env.MAIL_USER,
+          pass: process.env.MAIL_PASSWORD,
+        },
       },
-      }}),
-      ConfigModule.forRoot({ isGlobal: true })
-  
-  
+    }),
   ],
   controllers: [],
   providers: [],

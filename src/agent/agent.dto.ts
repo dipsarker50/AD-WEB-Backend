@@ -67,3 +67,19 @@ export class LoginAgentDto {
   @Matches(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/, { message: 'Password must be at least 8 characters long and contain both letters and numbers' })
   password: string;
 }
+
+export class ForgotPasswordDto {
+  @Matches(/^[^\s@]+@[^\s@]+\.(xyz|com)$/, { message: 'Email must be a valid .xyz or .com domain email' })
+  email: string;
+}
+
+export class ResetPasswordDto {
+  @IsString()
+  @IsNotEmpty()
+  token: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/, { message: 'Password must be at least 8 characters long and contain both letters and numbers' })
+  newPassword: string;
+}

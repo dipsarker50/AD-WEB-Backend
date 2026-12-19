@@ -1,0 +1,782 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "AppModule",
+      "file_type": "code",
+      "id": "app_module"
+    },
+    {
+      "label": "AgentModule",
+      "file_type": "code",
+      "id": "agent_module"
+    },
+    {
+      "label": "AgentService",
+      "file_type": "code",
+      "id": "agent_service"
+    },
+    {
+      "label": "AgentController",
+      "file_type": "code",
+      "id": "agent_controller"
+    },
+    {
+      "label": "AgentEntity",
+      "file_type": "code",
+      "id": "agent_entity"
+    },
+    {
+      "label": "AgentImageEntity",
+      "file_type": "code",
+      "id": "agent_image_entity"
+    },
+    {
+      "label": "ProductModule",
+      "file_type": "code",
+      "id": "product_module"
+    },
+    {
+      "label": "ProductService",
+      "file_type": "code",
+      "id": "product_service"
+    },
+    {
+      "label": "ProductController",
+      "file_type": "code",
+      "id": "product_controller"
+    },
+    {
+      "label": "ProductEntity",
+      "file_type": "code",
+      "id": "product_entity"
+    },
+    {
+      "label": "PusherModule",
+      "file_type": "code",
+      "id": "pusher_module"
+    },
+    {
+      "label": "PusherService",
+      "file_type": "code",
+      "id": "pusher_service"
+    },
+    {
+      "label": "MailerModule",
+      "file_type": "code",
+      "id": "mailer_module"
+    },
+    {
+      "label": "MailService",
+      "file_type": "code",
+      "id": "mail_service"
+    },
+    {
+      "label": "SupabaseService",
+      "file_type": "code",
+      "id": "supabase_service"
+    },
+    {
+      "label": "JwtModule",
+      "file_type": "code",
+      "id": "jwt_module"
+    },
+    {
+      "label": "SupabaseClient",
+      "file_type": "code",
+      "id": "supabase_client"
+    },
+    {
+      "label": "createClient Call",
+      "file_type": "code",
+      "id": "create_client_call"
+    },
+    {
+      "label": "uploadFile()",
+      "file_type": "code",
+      "id": "upload_file_method"
+    },
+    {
+      "label": "deleteFile()",
+      "file_type": "code",
+      "id": "delete_file_method"
+    },
+    {
+      "label": "getPublicUrl()",
+      "file_type": "code",
+      "id": "get_public_url_method"
+    },
+    {
+      "label": "toDisplayUrl()",
+      "file_type": "code",
+      "id": "to_display_url_method"
+    },
+    {
+      "label": "extractFileNameFromUrl()",
+      "file_type": "code",
+      "id": "extract_file_name_from_url_method"
+    },
+    {
+      "label": "getFileInfo()",
+      "file_type": "code",
+      "id": "get_file_info_method"
+    },
+    {
+      "label": "testConnection()",
+      "file_type": "code",
+      "id": "test_connection_method"
+    },
+    {
+      "label": "normalizeFileName()",
+      "file_type": "code",
+      "id": "normalize_file_name_method"
+    },
+    {
+      "label": "SUPABASE_URL",
+      "file_type": "code",
+      "id": "supabase_url_env"
+    },
+    {
+      "label": "SUPABASE_SERVICE_ROLE_KEY",
+      "file_type": "code",
+      "id": "supabase_service_role_key_env"
+    },
+    {
+      "label": "SUPABASE_ANON_KEY",
+      "file_type": "code",
+      "id": "supabase_anon_key_env"
+    },
+    {
+      "label": "SUPABASE_BUCKET_NAME",
+      "file_type": "code",
+      "id": "supabase_bucket_name_env"
+    },
+    {
+      "label": "uploads Bucket",
+      "file_type": "code",
+      "id": "uploads_bucket"
+    },
+    {
+      "label": "Public Storage URL",
+      "file_type": "code",
+      "id": "public_storage_url"
+    },
+    {
+      "label": "Signed Storage URL",
+      "file_type": "code",
+      "id": "signed_storage_url"
+    },
+    {
+      "label": "Deployment Guide",
+      "file_type": "document",
+      "id": "deployment_guide"
+    },
+    {
+      "label": "Supabase Integration Summary",
+      "file_type": "document",
+      "id": "integration_summary"
+    },
+    {
+      "label": "README",
+      "file_type": "document",
+      "id": "readme"
+    },
+    {
+      "label": "Render Deployment",
+      "file_type": "document",
+      "id": "render_platform"
+    },
+    {
+      "label": "JWT Cookie Settings",
+      "file_type": "document",
+      "id": "jwt_cookie_settings"
+    },
+    {
+      "label": "Supabase Storage Setup",
+      "file_type": "document",
+      "id": "supabase_storage_setup"
+    },
+    {
+      "label": "User Profile Photos",
+      "file_type": "image",
+      "id": "user_profile_photos"
+    },
+    {
+      "label": "Product Images",
+      "file_type": "image",
+      "id": "product_images"
+    },
+    {
+      "label": "1763397838217_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1763397838217_dip_sarker_png"
+    },
+    {
+      "label": "1764594388367_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764594388367_dip_sarker_png"
+    },
+    {
+      "label": "1764594488713_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764594488713_dip_sarker_png"
+    },
+    {
+      "label": "1764594660474_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764594660474_dip_sarker_png"
+    },
+    {
+      "label": "1764594884124_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764594884124_dip_sarker_png"
+    },
+    {
+      "label": "1764595020032_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595020032_dip_sarker_png"
+    },
+    {
+      "label": "1764595145848_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595145848_dip_sarker_png"
+    },
+    {
+      "label": "1764595254965_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595254965_dip_sarker_png"
+    },
+    {
+      "label": "1764595317939_Dip_Sarker.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595317939_dip_sarker_png"
+    },
+    {
+      "label": "1764595328067_Sadi.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595328067_sadi_png"
+    },
+    {
+      "label": "1764595430018_Sadi.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595430018_sadi_png"
+    },
+    {
+      "label": "1764595686381_Sadi.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595686381_sadi_png"
+    },
+    {
+      "label": "1764595726761_Sadi.png",
+      "file_type": "image",
+      "id": "profile_photo_1764595726761_sadi_png"
+    },
+    {
+      "label": "1767906627699-mango.jpeg",
+      "file_type": "image",
+      "id": "product_image_1767906627699_mango_jpeg"
+    },
+    {
+      "label": "1768070524840-Banana-Single.jpg",
+      "file_type": "image",
+      "id": "product_image_1768070524840_banana_single_jpg"
+    },
+    {
+      "label": "1768896156154-landingPage -1.jpg",
+      "file_type": "image",
+      "id": "product_image_1768896156154_landingPage_1_jpg"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "_src": "app_module",
+      "_tgt": "agent_module",
+      "source": "app_module",
+      "target": "agent_module"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "_src": "app_module",
+      "_tgt": "product_module",
+      "source": "app_module",
+      "target": "product_module"
+    },
+    {
+      "relation": "injects",
+      "confidence": "EXTRACTED",
+      "_src": "agent_controller",
+      "_tgt": "agent_service",
+      "source": "agent_service",
+      "target": "agent_controller"
+    },
+    {
+      "relation": "injects",
+      "confidence": "EXTRACTED",
+      "_src": "agent_controller",
+      "_tgt": "supabase_service",
+      "source": "agent_controller",
+      "target": "supabase_service"
+    },
+    {
+      "relation": "hasMany",
+      "confidence": "EXTRACTED",
+      "_src": "agent_entity",
+      "_tgt": "product_entity",
+      "source": "agent_entity",
+      "target": "product_entity"
+    },
+    {
+      "relation": "injects",
+      "confidence": "EXTRACTED",
+      "_src": "product_controller",
+      "_tgt": "product_service",
+      "source": "product_service",
+      "target": "product_controller"
+    },
+    {
+      "relation": "injects",
+      "confidence": "EXTRACTED",
+      "_src": "product_controller",
+      "_tgt": "supabase_service",
+      "source": "product_controller",
+      "target": "supabase_service"
+    },
+    {
+      "relation": "wraps",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "supabase_client",
+      "source": "supabase_service",
+      "target": "supabase_client"
+    },
+    {
+      "relation": "instantiates",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "create_client_call",
+      "source": "supabase_service",
+      "target": "create_client_call"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "upload_file_method",
+      "source": "supabase_service",
+      "target": "upload_file_method"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "delete_file_method",
+      "source": "supabase_service",
+      "target": "delete_file_method"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "get_public_url_method",
+      "source": "supabase_service",
+      "target": "get_public_url_method"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "to_display_url_method",
+      "source": "supabase_service",
+      "target": "to_display_url_method"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "extract_file_name_from_url_method",
+      "source": "supabase_service",
+      "target": "extract_file_name_from_url_method"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "get_file_info_method",
+      "source": "supabase_service",
+      "target": "get_file_info_method"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "test_connection_method",
+      "source": "supabase_service",
+      "target": "test_connection_method"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "normalize_file_name_method",
+      "source": "supabase_service",
+      "target": "normalize_file_name_method"
+    },
+    {
+      "relation": "reads",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "supabase_url_env",
+      "source": "supabase_service",
+      "target": "supabase_url_env"
+    },
+    {
+      "relation": "reads",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "supabase_service_role_key_env",
+      "source": "supabase_service",
+      "target": "supabase_service_role_key_env"
+    },
+    {
+      "relation": "falls back to",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "supabase_anon_key_env",
+      "source": "supabase_service",
+      "target": "supabase_anon_key_env"
+    },
+    {
+      "relation": "reads",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "supabase_bucket_name_env",
+      "source": "supabase_service",
+      "target": "supabase_bucket_name_env"
+    },
+    {
+      "relation": "defaults to",
+      "confidence": "EXTRACTED",
+      "_src": "supabase_service",
+      "_tgt": "uploads_bucket",
+      "source": "supabase_service",
+      "target": "uploads_bucket"
+    },
+    {
+      "relation": "summarizes",
+      "confidence": "EXTRACTED",
+      "_src": "integration_summary",
+      "_tgt": "supabase_service",
+      "source": "supabase_service",
+      "target": "integration_summary"
+    },
+    {
+      "relation": "uploads to",
+      "confidence": "EXTRACTED",
+      "_src": "upload_file_method",
+      "_tgt": "uploads_bucket",
+      "source": "upload_file_method",
+      "target": "uploads_bucket"
+    },
+    {
+      "relation": "returns",
+      "confidence": "EXTRACTED",
+      "_src": "upload_file_method",
+      "_tgt": "public_storage_url",
+      "source": "upload_file_method",
+      "target": "public_storage_url"
+    },
+    {
+      "relation": "supports",
+      "confidence": "EXTRACTED",
+      "_src": "normalize_file_name_method",
+      "_tgt": "upload_file_method",
+      "source": "upload_file_method",
+      "target": "normalize_file_name_method"
+    },
+    {
+      "relation": "removes from",
+      "confidence": "EXTRACTED",
+      "_src": "delete_file_method",
+      "_tgt": "uploads_bucket",
+      "source": "delete_file_method",
+      "target": "uploads_bucket"
+    },
+    {
+      "relation": "reads from",
+      "confidence": "EXTRACTED",
+      "_src": "get_public_url_method",
+      "_tgt": "uploads_bucket",
+      "source": "get_public_url_method",
+      "target": "uploads_bucket"
+    },
+    {
+      "relation": "recognizes",
+      "confidence": "EXTRACTED",
+      "_src": "to_display_url_method",
+      "_tgt": "public_storage_url",
+      "source": "to_display_url_method",
+      "target": "public_storage_url"
+    },
+    {
+      "relation": "converts",
+      "confidence": "EXTRACTED",
+      "_src": "to_display_url_method",
+      "_tgt": "signed_storage_url",
+      "source": "to_display_url_method",
+      "target": "signed_storage_url"
+    },
+    {
+      "relation": "parses",
+      "confidence": "EXTRACTED",
+      "_src": "extract_file_name_from_url_method",
+      "_tgt": "public_storage_url",
+      "source": "extract_file_name_from_url_method",
+      "target": "public_storage_url"
+    },
+    {
+      "relation": "lists in",
+      "confidence": "EXTRACTED",
+      "_src": "get_file_info_method",
+      "_tgt": "uploads_bucket",
+      "source": "get_file_info_method",
+      "target": "uploads_bucket"
+    },
+    {
+      "relation": "checks",
+      "confidence": "EXTRACTED",
+      "_src": "test_connection_method",
+      "_tgt": "uploads_bucket",
+      "source": "test_connection_method",
+      "target": "uploads_bucket"
+    },
+    {
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "_src": "deployment_guide",
+      "_tgt": "supabase_url_env",
+      "source": "supabase_url_env",
+      "target": "deployment_guide"
+    },
+    {
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "_src": "deployment_guide",
+      "_tgt": "supabase_service_role_key_env",
+      "source": "supabase_service_role_key_env",
+      "target": "deployment_guide"
+    },
+    {
+      "relation": "recommends",
+      "confidence": "EXTRACTED",
+      "_src": "integration_summary",
+      "_tgt": "supabase_service_role_key_env",
+      "source": "supabase_service_role_key_env",
+      "target": "integration_summary"
+    },
+    {
+      "relation": "instructs creation of",
+      "confidence": "EXTRACTED",
+      "_src": "integration_summary",
+      "_tgt": "uploads_bucket",
+      "source": "uploads_bucket",
+      "target": "integration_summary"
+    },
+    {
+      "relation": "targets",
+      "confidence": "EXTRACTED",
+      "_src": "deployment_guide",
+      "_tgt": "render_platform",
+      "source": "deployment_guide",
+      "target": "render_platform"
+    },
+    {
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "_src": "deployment_guide",
+      "_tgt": "jwt_cookie_settings",
+      "source": "deployment_guide",
+      "target": "jwt_cookie_settings"
+    },
+    {
+      "relation": "documents",
+      "confidence": "EXTRACTED",
+      "_src": "deployment_guide",
+      "_tgt": "supabase_storage_setup",
+      "source": "deployment_guide",
+      "target": "supabase_storage_setup"
+    },
+    {
+      "relation": "is extended by",
+      "confidence": "INFERRED",
+      "_src": "readme",
+      "_tgt": "deployment_guide",
+      "source": "deployment_guide",
+      "target": "readme"
+    },
+    {
+      "relation": "explains",
+      "confidence": "EXTRACTED",
+      "_src": "integration_summary",
+      "_tgt": "supabase_storage_setup",
+      "source": "integration_summary",
+      "target": "supabase_storage_setup"
+    },
+    {
+      "relation": "describes",
+      "confidence": "EXTRACTED",
+      "_src": "integration_summary",
+      "_tgt": "user_profile_photos",
+      "source": "integration_summary",
+      "target": "user_profile_photos"
+    },
+    {
+      "relation": "describes",
+      "confidence": "EXTRACTED",
+      "_src": "integration_summary",
+      "_tgt": "product_images",
+      "source": "integration_summary",
+      "target": "product_images"
+    },
+    {
+      "relation": "is extended by",
+      "confidence": "INFERRED",
+      "_src": "readme",
+      "_tgt": "integration_summary",
+      "source": "integration_summary",
+      "target": "readme"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1763397838217_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1763397838217_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764594388367_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764594388367_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764594488713_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764594488713_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764594660474_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764594660474_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764594884124_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764594884124_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595020032_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595020032_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595145848_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595145848_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595254965_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595254965_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595317939_dip_sarker_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595317939_dip_sarker_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595328067_sadi_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595328067_sadi_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595430018_sadi_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595430018_sadi_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595686381_sadi_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595686381_sadi_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "user_profile_photos",
+      "_tgt": "profile_photo_1764595726761_sadi_png",
+      "source": "user_profile_photos",
+      "target": "profile_photo_1764595726761_sadi_png"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "product_images",
+      "_tgt": "product_image_1767906627699_mango_jpeg",
+      "source": "product_images",
+      "target": "product_image_1767906627699_mango_jpeg"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "product_images",
+      "_tgt": "product_image_1768070524840_banana_single_jpg",
+      "source": "product_images",
+      "target": "product_image_1768070524840_banana_single_jpg"
+    },
+    {
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "_src": "product_images",
+      "_tgt": "product_image_1768896156154_landingPage_1_jpg",
+      "source": "product_images",
+      "target": "product_image_1768896156154_landingPage_1_jpg"
+    }
+  ]
+}

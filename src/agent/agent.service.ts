@@ -279,4 +279,54 @@ export class AgentService {
     });
     return data ? data.isEmailVerified : false;
   }
+
+  async forgotPassword(email: string): Promise<object> {
+    const agent = await this.agentRepository.findOneBy({ email });
+
+    if (agent) {
+      const resetPasswordToken = uuidv4();
+      const resetPasswordTokenExpiry = new Date();
+      resetPasswordTokenExpiry.setHours(resetPasswordTokenExpiry.getHours() + 1);
+
+      await this.agentRepository.update(agent.id, {
+        resetPasswordToken,
+        resetPasswordTokenExpiry,
+      });
+
+      await this.mailService.sendPasswordResetEmail(
+        email,
+        resetPasswordToken,
+        agent.fullName,
+      );
+    }
+
+    return {
+      message: 'If an account exists with that email, a password reset link has been sent.',
+    };
+  }
+
+  async resetPassword(token: string, newPassword: string): Promise<object> {
+    const agent = await this.agentRepository.findOneBy({
+      resetPasswordToken: token,
+    });
+
+    if (!agent) {
+      throw new BadRequestException('Invalid or expired reset token');
+    }
+
+    if (agent.resetPasswordTokenExpiry != null && new Date() > agent.resetPasswordTokenExpiry) {
+      throw new BadRequestException('Reset token expired');
+    }
+
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(newPassword, salt);
+
+    await this.agentRepository.update(agent.id, {
+      password: hashedPassword,
+      resetPasswordToken: null,
+      resetPasswordTokenExpiry: null,
+    });
+
+    return { message: 'Password reset successfully. You can now log in with your new password.' };
+  }
 }
