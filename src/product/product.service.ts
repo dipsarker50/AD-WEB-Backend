@@ -1,20 +1,23 @@
-import { Injectable } from "@nestjs/common";
-import { ProductEntity } from "./product.entity";
-import { Repository } from "typeorm";
-import { InjectRepository } from "@nestjs/typeorm";
-import { CreateProductDto, UpdateProductDto } from "./product.dto";
-import { SupabaseService } from "src/storage/supabase.service";
+import { Injectable } from '@nestjs/common';
+import { ProductEntity } from './product.entity';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateProductDto, UpdateProductDto } from './product.dto';
+import { StorageService } from 'src/storage/storage.service';
 
 @Injectable()
 export class ProductService {
   constructor(
-    @InjectRepository(ProductEntity) private productRepository: Repository<ProductEntity>,
-    private readonly supabaseService: SupabaseService,
+    @InjectRepository(ProductEntity)
+    private readonly productRepository: Repository<ProductEntity>,
+
+    private readonly storageService: StorageService,
   ) {}
 
+  // Retrieve all products
   async getAllProducts(): Promise<Object> {
     const products = await this.productRepository.find({
-      relations: ['agent']
+      relations: ['agent'],
     });
 
     return products.map((product) => ({
@@ -23,85 +26,154 @@ export class ProductService {
     }));
   }
 
-  addProduct(productData: CreateProductDto, filePath?: string): Promise<Object> {
+  // Create a product and store its image object key
+  async addProduct(
+    productData: CreateProductDto,
+    imageKey?: string,
+  ): Promise<Object> {
     const newProduct = this.productRepository.create({
       ...productData,
-      imageUrl: filePath || productData.imageUrl
+      imageUrl: imageKey || productData.imageUrl,
     });
-    return this.productRepository.save(newProduct);
+
+    const savedProduct =
+      await this.productRepository.save(newProduct);
+
+    return {
+      ...savedProduct,
+      imageUrl: this.normalizeImageUrl(savedProduct.imageUrl),
+    };
   }
 
+  // Retrieve a product by ID
   async getProductById(id: string): Promise<object> {
     const product = await this.productRepository.findOne({
-      where: { id: parseInt(id) },
+      where: {
+        id: parseInt(id),
+      },
       relations: ['agent'],
     });
+
     if (!product) {
-      return { message: 'Product not found' };
+      return {
+        message: 'Product not found',
+      };
     }
+
     return {
       ...product,
       imageUrl: this.normalizeImageUrl(product.imageUrl),
     };
   }
 
+  // Retrieve a product image URL by product ID
   async getProductImage(id: string, res): Promise<void> {
     const product = await this.productRepository.findOne({
-      where: { id: parseInt(id) },
+      where: {
+        id: parseInt(id),
+      },
     });
+
     if (!product || !product.imageUrl) {
-      return res.status(404).json({ message: 'Image not found' });
+      res.status(404).json({
+        message: 'Image not found',
+      });
+
+      return;
     }
-    
-    // Since we're using Supabase URLs, return the URL in JSON format
-    // Frontend can use this URL directly to display images
-    return res.json({
+
+    res.json({
       success: true,
       imageUrl: this.normalizeImageUrl(product.imageUrl),
-      message: 'Product image URL retrieved successfully'
+      message: 'Product image URL retrieved successfully',
     });
   }
-    async getProductImagebyName(name: string, res): Promise<void> { 
-        if(!name){
-            return res.status(404).json({ message: 'Image not found' });
-        }
-        // For Supabase URLs, we can return the URL directly
-        return res.json({
-          success: true,
-          imageUrl: this.normalizeImageUrl(name),
-          message: 'Product image URL retrieved successfully'
-        });
+
+  // Retrieve a product image URL by filename
+  async getProductImagebyName(
+    name: string,
+    res,
+  ): Promise<void> {
+    if (!name) {
+      res.status(404).json({
+        message: 'Image not found',
+      });
+
+      return;
     }
 
-  private normalizeImageUrl(imageUrl?: string): string | undefined {
-    if (!imageUrl) return imageUrl;
-    return this.supabaseService.toDisplayUrl(imageUrl);
+    const imageKey =
+      !name.includes('/') && !/^https?:\/\//i.test(name)
+        ? `products/${name}`
+        : name;
+
+    res.json({
+      success: true,
+      imageUrl: this.normalizeImageUrl(imageKey),
+      message: 'Product image URL retrieved successfully',
+    });
   }
 
-  async updateProduct(id: string, productData: UpdateProductDto): Promise<object> {
-    let data=await this.productRepository.findOne({
-      where: { id: parseInt(id) },
+  // Convert stored object keys or legacy Supabase URLs
+  // into browser-accessible image URLs
+  private normalizeImageUrl(
+    imageUrl?: string,
+  ): string | undefined {
+    if (!imageUrl) {
+      return imageUrl;
+    }
+
+    return this.storageService.toProductDisplayUrl(imageUrl);
+  }
+
+  // Update an existing product
+  async updateProduct(
+    id: string,
+    productData: UpdateProductDto,
+  ): Promise<object> {
+    const data = await this.productRepository.findOne({
+      where: {
+        id: parseInt(id),
+      },
       relations: ['agent'],
-      select:
-      {
-        agent: { id:true}
-      }
+      select: {
+        agent: {
+          id: true,
+        },
+      },
     });
-    if (!(data)) {
-      return { message: 'Product not found' };
+
+    if (!data) {
+      return {
+        message: 'Product not found',
+      };
     }
-    console.log('Existing product data:', productData);
-    const product ={...data,...productData}
-    console.log('Merged product data:', product);
+
+    const product = {
+      ...data,
+      ...productData,
+    };
+
     await this.productRepository.update(id, product);
-    return { message: 'Product updated successfully!', values: productData };
+
+    return {
+      message: 'Product updated successfully!',
+      values: productData,
+    };
   }
 
+  // Delete a product record
   async deleteProduct(id: string): Promise<object> {
-    let result = await this.productRepository.delete(id);
-    if (result.affected == 0) {
-      return { message: 'Product not found' };
+    const result = await this.productRepository.delete(id);
+
+    if (result.affected === 0) {
+      return {
+        message: 'Product not found',
+      };
     }
-    return { message: 'Product deleted successfully' };
+
+    return {
+      message: 'Product deleted successfully',
+    };
   }
 }

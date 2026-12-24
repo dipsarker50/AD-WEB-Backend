@@ -21,7 +21,7 @@ import { ConfigModule } from '@nestjs/config';
       database: process.env.DB_NAME || 'postgres',
       autoLoadEntities: true,
       synchronize: true,
-      ssl: { rejectUnauthorized: false }, // required for Supabase
+      ssl: false, // required for Supabase
     }),
     MailerModule.forRoot({
       transport: {

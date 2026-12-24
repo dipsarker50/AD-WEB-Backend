@@ -8,14 +8,41 @@ import { AgentImageEntity } from './agentImage.entity';
 import { JwtModule } from '@nestjs/jwt';
 import { MailerModule } from 'src/auth/Mailer/mailer.module';
 import { PusherModule } from 'src/pusher/pusher.module';
-import { SupabaseService } from 'src/storage/supabase.service';
+import { StorageModule } from 'src/storage/storage.module';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { AgentGuard } from 'src/auth/agentGuard';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([AgentEntity]),TypeOrmModule.forFeature([ProductEntity]),TypeOrmModule.forFeature([AgentImageEntity]),JwtModule.register({
-      secret: process.env.JWT_SECRET || 'dipsarker_secret_key', 
-      signOptions: { expiresIn: '120m' },
-    }),MailerModule, PusherModule],
+  imports: [
+    TypeOrmModule.forFeature([
+      AgentEntity,
+      ProductEntity,
+      AgentImageEntity,
+    ]),
+
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+
+      useFactory: (config: ConfigService) => ({
+        secret: config.getOrThrow<string>('JWT_SECRET'),
+
+        signOptions: {
+          expiresIn: '120m',
+        },
+      }),
+    }),
+
+    MailerModule,
+    PusherModule,
+    StorageModule,
+  ],
+
   controllers: [AgentController],
-  providers: [AgentService, SupabaseService],
+
+  providers: [
+    AgentService,
+    AgentGuard,
+  ],
 })
 export class AgentModule {}

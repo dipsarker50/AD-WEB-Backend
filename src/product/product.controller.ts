@@ -1,15 +1,27 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UseInterceptors, UploadedFile, Res } from "@nestjs/common";
-import { ProductService } from "./product.service";
-import { CreateProductDto, UpdateProductDto } from "./product.dto";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseInterceptors,
+  UploadedFile,
+  Res,
+} from '@nestjs/common';
+
+import { ProductService } from './product.service';
+import { CreateProductDto, UpdateProductDto } from './product.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { MulterError } from 'multer';
-import { SupabaseService } from 'src/storage/supabase.service';
+import { StorageService } from 'src/storage/storage.service';
 
 @Controller('product')
 export class ProductController {
   constructor(
     private readonly productService: ProductService,
-    private readonly supabaseService: SupabaseService
+    private readonly storageService: StorageService,
   ) {}
 
   @Get('allproducts')
@@ -26,50 +38,59 @@ export class ProductController {
   @UseInterceptors(
     FileInterceptor('productImage', {
       fileFilter: (req, file, cb) => {
-        if (file.originalname.match(/^.*\.(jpg|webp|png|jpeg)$/))
+        if (file.originalname.match(/\.(jpg|webp|png|jpeg)$/i)) {
           cb(null, true);
-        else {
-          cb(new MulterError('LIMIT_UNEXPECTED_FILE', 'image'), false);
+        } else {
+          cb(
+            new MulterError('LIMIT_UNEXPECTED_FILE', 'productImage'),
+            false,
+          );
         }
       },
-      limits: { fileSize: 2 * 1024 * 1024 },
+      limits: {
+        fileSize: 2 * 1024 * 1024,
+      },
     }),
   )
   async addProduct(
     @Body() productData: CreateProductDto,
-    @UploadedFile() file: Express.Multer.File
+    @UploadedFile() file: Express.Multer.File,
   ): Promise<object> {
-    try {
-      let imageUrl: string | undefined;
-      
-      if (file) {
-        // Upload to Supabase
-        imageUrl = await this.supabaseService.uploadFile(file, `products/${Date.now()}-${file.originalname}`);
-      }
-      
-      return this.productService.addProduct(productData, imageUrl);
-    } catch (error) {
-      console.error('Product upload error:', error);
-      return {
-        success: false,
-        message: 'Failed to upload product',
-        error: (error as Error)?.message || 'Unknown upload error',
-      };
+    let imageKey: string | undefined;
+
+    // Upload image to Garage S3
+    if (file) {
+      imageKey = await this.storageService.uploadProductImage(file);
     }
+
+    // Store the object key in PostgreSQL
+    return await this.productService.addProduct(
+      productData,
+      imageKey,
+    );
   }
 
   @Get('getproductimage/:id')
-  getProductImage(@Param('id') id: string, @Res() res) {
+  getProductImage(
+    @Param('id') id: string,
+    @Res() res,
+  ) {
     return this.productService.getProductImage(id, res);
   }
 
-   @Get('getproductimageby/:name')
-  getProductImagebyName(@Param('name') name: string, @Res() res) {
+  @Get('getproductimageby/:name')
+  getProductImagebyName(
+    @Param('name') name: string,
+    @Res() res,
+  ) {
     return this.productService.getProductImagebyName(name, res);
   }
 
   @Patch('updateProduct/:id')
-  updateProduct(@Param('id') id: string, @Body() productData: UpdateProductDto): object {
+  updateProduct(
+    @Param('id') id: string,
+    @Body() productData: UpdateProductDto,
+  ): object {
     return this.productService.updateProduct(id, productData);
   }
 
